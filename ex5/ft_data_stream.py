@@ -1,0 +1,53 @@
+#!/usr/bi/env python3
+
+import typing
+import random
+
+
+def gen_event() -> typing.Generator:
+    players = ["alice", "bob", "charlie", "dylan"]
+    actions = [
+        "run",
+        "eat",
+        "sleep",
+        "grab",
+        "move",
+        "climb",
+        "swim",
+        "release",
+        "use"
+    ]
+
+    while True:
+        name = random.choice(players)
+        action = random.choice(actions)
+        yield (name, action)
+
+
+def consume_event(events: list) -> typing.Generator:
+    while len(events) > 0:
+        index = random.randrange(len(events))
+        yield events.pop(index)
+
+
+if __name__ == "__main__":
+    print("=== Game Data Stream Processor ===")
+
+    event_generator = gen_event()
+    for i in range(1000):
+        event = next(event_generator)
+        print(
+            f"Event {i}: Player {event[0]} "
+            f"did action {event[1]}"
+        )
+
+    event_generator = gen_event()
+    events = [
+        next(event_generator)
+        for i in range(10)
+    ]
+    print(f"Built list of 10 events: {events}")
+
+    for event in consume_event(events):
+        print(f"Got event from list: {event}")
+        print(f"Remains in list: {events}")
