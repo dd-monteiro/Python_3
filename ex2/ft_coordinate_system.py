@@ -3,31 +3,33 @@
 import math
 
 
-def get_player_pos() -> tuple:
+def get_player_pos() -> tuple[float, float, float]:
     while True:
-        position = input("Enter new coordinates as floats in format 'x,y,z': ")
+        position: str = input("Enter new "
+                              "coordinates as floats in format 'x,y,z': ")
 
-        parameters = position.split(",")
-        if len(parameters) != 3:
+        try:
+            input_x, input_y, input_z = position.split(",")
+        except ValueError:
             print("Invalid syntax")
             continue
 
         try:
-            x = float(parameters[0])
+            x = float(input_x)
         except ValueError as error:
-            print(f"Error on parameter '{parameters[0]}': {error}")
+            print(f"Error on parameter '{input_x}': {error}")
             continue
 
         try:
-            y = float(parameters[1])
+            y = float(input_y)
         except ValueError as error:
-            print(f"Error on parameter '{parameters[1]}': {error}")
+            print(f"Error on parameter '{input_y}': {error}")
             continue
 
         try:
-            z = float(parameters[2])
+            z = float(input_z)
         except ValueError as error:
-            print(f"Error on parameter '{parameters[2]}': {error}")
+            print(f"Error on parameter '{input_z}': {error}")
             continue
 
         return (x, y, z)
@@ -38,19 +40,19 @@ def main() -> None:
     print()
 
     print("Get a first set of coordinates")
-    position1 = get_player_pos()
+    position1: tuple = get_player_pos()
     print(f"Got a first tuple: {position1}")
-    print(f"In includes: X={position1[0]}, Y={position1[1]}, Z={position1[2]}")
+    print(f"It includes: X={position1[0]}, Y={position1[1]}, Z={position1[2]}")
 
-    center_distance = math.sqrt((position1[0] ** 2 +
-                                 position1[1] ** 2 +
-                                 position1[2] ** 2))
+    center_distance: float = math.sqrt((position1[0] ** 2 +
+                                        position1[1] ** 2 +
+                                        position1[2] ** 2))
 
-    print(f"Distance to the center: {round(center_distance, 4)}")
+    print(f"Distance to center: {round(center_distance, 4)}")
     print()
 
     print("Get a second set of coordinates")
-    position2 = get_player_pos()
+    position2: tuple = get_player_pos()
 
     distance_between = math.sqrt((position2[0] - position1[0]) ** 2 +
                                  (position2[1] - position1[1]) ** 2 +

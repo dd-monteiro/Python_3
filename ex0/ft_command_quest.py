@@ -11,10 +11,9 @@ def command_quest() -> None:
     else:
         print(f"Arguments received: {len(sys.argv) - 1}")
         i: int = 0
-        for x in sys.argv:
-            if i > 0:
-                print(f"Argument {i}: {x}")
-            i += 1
+        for x in sys.argv[1:]:
+            print(f"Argument {i}: {x}")
+        i += 1
     print(f"Total arguments: {len(sys.argv)}")
 
 
