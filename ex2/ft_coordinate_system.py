@@ -16,18 +16,24 @@ def get_player_pos() -> tuple[float, float, float]:
 
         try:
             x = float(input_x)
+            if x - x != 0:
+                raise ValueError("Coordinate must be finite")
         except ValueError as error:
             print(f"Error on parameter '{input_x}': {error}")
             continue
 
         try:
             y = float(input_y)
+            if y - y != 0:
+                raise ValueError("Coordinate must be finite")
         except ValueError as error:
             print(f"Error on parameter '{input_y}': {error}")
             continue
 
         try:
             z = float(input_z)
+            if z - z != 0:
+                raise ValueError("Coordinate must be finite")
         except ValueError as error:
             print(f"Error on parameter '{input_z}': {error}")
             continue

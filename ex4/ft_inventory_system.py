@@ -5,44 +5,44 @@ import sys
 
 def inventory_system() -> None:
     print("=== Inventory System Analysis ===")
-    i = 0
-    inventory = {}
+    i: int = 0
+    inventory: dict[str, int] = {}
     for arg in sys.argv:
         if i > 0:
-            parts = arg.split(":")
-            if len(parts) != 2:
+            parts: list[str] = arg.split(":")
+            if len(parts) != 2 or not parts[0].strip():
                 print(f"Error - invalid parameter '{arg}'")
             else:
-                item = parts[0]
+                item: str = parts[0].strip()
                 try:
-                    quantity = int(parts[1])
+                    quantity: int = int(parts[1])
                     if quantity <= 0:
-                        print(f"Quantity error for '{item}':"
+                        print(f"Quantity error for '{item}': "
                               "quantity must be greater than 0")
                     elif item in inventory:
                         print(f"Redundant item '{item}' - discarding")
                     else:
-                        inventory[item] = int(quantity)
+                        inventory[item] = quantity
                 except ValueError as error:
-                    print(f"Quantity error for {arg}: {error}")
+                    print(f"Quantity error for '{item}': {error}")
         i += 1
     print(f"Got inventory: {inventory}")
 
-    list_keys = list(inventory.keys())
+    list_keys: list[str] = list(inventory.keys())
     print(f"Item list: {list_keys}")
 
-    total_values = sum(inventory.values())
-    print(f"Total quantity of the {len(inventory)} itens: {total_values}")
+    total_values: int = sum(inventory.values())
+    print(f"Total quantity of the {len(inventory)} items: {total_values}")
 
     for item in inventory:
-        percentage = round(inventory[item] / total_values * 100, 1)
+        percentage: float = round(inventory[item] / total_values * 100, 1)
         print(f"Item {item} represents {percentage}%")
 
-    most_item = ""
-    most_quantity = 0
-    least_item = ""
-    least_quantity = 0
-    first = True
+    most_item: str = ""
+    most_quantity: int = 0
+    least_item: str = ""
+    least_quantity: int = 0
+    first: bool = True
     for item in inventory:
         if first:
             most_item = item
@@ -58,10 +58,19 @@ def inventory_system() -> None:
             if inventory[item] < least_quantity:
                 least_item = item
                 least_quantity = inventory[item]
-    print(f"Item most abundant: {most_item} with quantity {most_quantity}")
-    print(f"Item least abundant: {least_item} with quantity {least_quantity}")
+    if inventory:
+        print(f"Item most abundant: {most_item} with quantity {most_quantity}")
+        print(f"Item least abundant: {least_item} "
+              f"with quantity {least_quantity}")
+    else:
+        print("Inventory is empty.")
 
-    inventory.update({"magic_item": 1})
+    new_item: str = "magic_item"
+    i = 1
+    while new_item in inventory:
+        new_item = f"magic_item_{i}"
+        i += 1
+    inventory.update({new_item: 1})
     print(f"Updated inventory: {inventory}")
 
 

@@ -1,10 +1,10 @@
-#!/usr/bi/env python3
+#!/usr/bin/env python3
 
 import typing
 import random
 
 
-def gen_event() -> typing.Generator:
+def gen_event() -> typing.Generator[tuple[str, str], None, None]:
     players = ["alice", "bob", "charlie", "dylan"]
     actions = [
         "run",
@@ -24,7 +24,9 @@ def gen_event() -> typing.Generator:
         yield (name, action)
 
 
-def consume_event(events: list) -> typing.Generator:
+def consume_event(
+    events: list[tuple[str, str]]
+) -> typing.Generator[tuple[str, str], None, None]:
     while len(events) > 0:
         index = random.randrange(len(events))
         yield events.pop(index)
@@ -33,7 +35,8 @@ def consume_event(events: list) -> typing.Generator:
 if __name__ == "__main__":
     print("=== Game Data Stream Processor ===")
 
-    event_generator = gen_event()
+    event_generator: typing.Generator[tuple[str, str],
+                                      None, None] = gen_event()
     for i in range(1000):
         event = next(event_generator)
         print(
@@ -41,11 +44,9 @@ if __name__ == "__main__":
             f"did action {event[1]}"
         )
 
-    event_generator = gen_event()
-    events = [
-        next(event_generator)
-        for i in range(10)
-    ]
+    events: list[tuple[str, str]] = []
+    for _ in range(10):
+        events.append(next(event_generator))
     print(f"Built list of 10 events: {events}")
 
     for event in consume_event(events):
