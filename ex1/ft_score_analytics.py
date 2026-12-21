@@ -9,15 +9,12 @@ def score_analytics() -> None:
         print("No scores provided. "
               "Usage: python3 ft_score_analytics.py <score 1> <score 2> ...")
         return
-    scores = []
-    i: int = 0
-    for x in sys.argv:
-        if i > 0:
-            try:
-                scores.append(int(x))
-            except ValueError:
-                print(f"Invalid parameter: {x}")
-        i += 1
+    scores: list = []
+    for x in sys.argv[1:]:
+        try:
+            scores.append(int(x))
+        except ValueError:
+            print(f"Invalid parameter: {x}")
 
     if len(scores) == 0:
         print("No valid scores provided."

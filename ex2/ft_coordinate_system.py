@@ -54,8 +54,7 @@ def main() -> None:
                                         position1[1] ** 2 +
                                         position1[2] ** 2))
 
-    print(f"Distance to center: {round(center_distance, 4)}")
-    print()
+    print(f"Distance to center: {round(center_distance, 4)}\n")
 
     print("Get a second set of coordinates")
     position2: tuple = get_player_pos()

@@ -5,27 +5,24 @@ import sys
 
 def inventory_system() -> None:
     print("=== Inventory System Analysis ===")
-    i: int = 0
     inventory: dict[str, int] = {}
-    for arg in sys.argv:
-        if i > 0:
-            parts: list[str] = arg.split(":")
-            if len(parts) != 2 or not parts[0].strip():
-                print(f"Error - invalid parameter '{arg}'")
-            else:
-                item: str = parts[0].strip()
-                try:
-                    quantity: int = int(parts[1])
-                    if quantity <= 0:
-                        print(f"Quantity error for '{item}': "
-                              "quantity must be greater than 0")
-                    elif item in inventory:
-                        print(f"Redundant item '{item}' - discarding")
-                    else:
-                        inventory[item] = quantity
-                except ValueError as error:
-                    print(f"Quantity error for '{item}': {error}")
-        i += 1
+    for arg in sys.argv[1:]:
+        parts: list[str] = arg.split(":")
+        if len(parts) != 2 or not parts[0].strip():
+            print(f"Error - invalid parameter '{arg}'")
+        else:
+            item: str = parts[0].strip()
+            try:
+                quantity: int = int(parts[1])
+                if quantity <= 0:
+                    print(f"Quantity error for '{item}': "
+                          "quantity must be greater than 0")
+                elif item in inventory:
+                    print(f"Redundant item '{item}' - discarding")
+                else:
+                    inventory[item] = quantity
+            except ValueError as error:
+                print(f"Quantity error for '{item}': {error}")
     print(f"Got inventory: {inventory}")
 
     list_keys: list[str] = list(inventory.keys())
